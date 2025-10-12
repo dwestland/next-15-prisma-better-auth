@@ -30,19 +30,6 @@ This is a Next.js 15 App Router application focused on real estate property mana
 - **Storage**: AWS S3 for all image assets
 - **Styling**: Tailwind CSS with Geist fonts
 
-### Data Architecture
-
-The application is **property-centric** with a complex image processing pipeline:
-
-**Core Models:**
-
-- `User`: Role-based access (USER/MANAGER/ADMIN) affecting UI visibility
-
-**Communication:**
-
-- `TwilioMessage`: SMS campaign records with property and image associations
-- `AutoSenderTemplate` / `SmsTemplate`: Message templates for campaigns
-
 ### Server Actions Pattern
 
 Each page follows a consistent pattern:
@@ -59,28 +46,6 @@ Server actions handle all database operations, AWS S3 uploads, and external API 
 **Role Hierarchy**: ADMIN > MANAGER > USER
 **Protected Routes**: All main features require authentication (see middleware.ts)
 **Access Control**: UI elements conditionally rendered based on user role
-
-### Key Patterns
-
-**Image Upload Flow:**
-
-1. Client-side compression with browser-image-compression
-2. Server action uploads to S3 with randomized filenames
-3. Database record creation with S3 URL
-4. Revalidation of affected pages
-
-**Search & Filtering:**
-
-- Properties searchable by ID, address, phone, or display name
-- Support for both regular and custom properties
-- Batch operations for bulk processing
-
-**SMS Campaigns:**
-
-- Random selection from multiple Twilio phone numbers
-- Template-based message generation
-- Phone number validation and mobile detection
-- Batch sending with error tracking
 
 ### Environment Requirements
 

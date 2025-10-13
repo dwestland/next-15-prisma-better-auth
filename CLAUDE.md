@@ -52,7 +52,7 @@ Server actions handle all database operations, AWS S3 uploads, and external API 
 Required environment variables:
 
 - Database: `DATABASE_URL`
-- Auth: `BETTER_AUTH_URL`, `AUTH_GITHUB_ID/SECRET`, `AUTH_GOOGLE_ID/SECRET`, `AUTH_RESEND_KEY/FROM`
+- Auth: `BETTER_AUTH_URL`, `AUTH_GITHUB_ID/SECRET`, `AUTH_GOOGLE_ID/SECRET`, `AUTH_RESEND_KEY/FROM/TO`
 
 You are not able to see or modify the environment variables in the .env, .env.local, .env.staging, .env.production files - so tell the user what they should add to the files if needed.
 

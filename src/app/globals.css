@@ -24,3 +24,9 @@ body {
   color: var(--foreground);
   font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
 }
+
+@layer base {
+  a {
+    @apply text-blue-600 hover:underline cursor-pointer;
+  }
+}
